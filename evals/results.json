@@ -1,0 +1,659 @@
+[
+  {
+    "name": "receive_stock",
+    "passed": true,
+    "failures": [],
+    "seconds": 10.7,
+    "transcript": [
+      [
+        "50 packets of Maggi came in, cost ₹12, MRP ₹14",
+        "Received: 50 packets Maggi Noodles (70g) @ ₹12 cost, ₹14 MRP. Stock now 56 packets."
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "receive_stock"
+    ]
+  },
+  {
+    "name": "add_new_product",
+    "passed": true,
+    "failures": [],
+    "seconds": 8.8,
+    "transcript": [
+      [
+        "new item: Dettol Soap 75g, GST 18%, MRP ₹40, cost ₹32, 20 pieces",
+        "Added: Dettol Soap 75g, ₹40 MRP (GST 18%), cost ₹32, opening stock 20 pcs."
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "add_product"
+    ]
+  },
+  {
+    "name": "multi_turn_bill_with_edit",
+    "passed": true,
+    "failures": [],
+    "seconds": 30.4,
+    "transcript": [
+      [
+        "make a bill: 2kg sugar, 1 aashirvaad atta 5kg, 4 maggi, 1 amul butter",
+        "Bill draft:\n2kg Sugar ₹88 | Atta 5kg ₹270 | 4x Maggi ₹56 | Amul Butter 100g ₹62\nTotal ₹476 (CGST ₹14.85 + SGST ₹14.84)\n\nHow should I finalize — cash, UPI, or credit?"
+      ],
+      [
+        "drop the butter, make it 6 maggi",
+        "Updated bill:\n2kg Sugar ₹88 | Atta 5kg ₹270 | 6x Maggi ₹84\nTotal ₹442 (CGST ₹13.03 + SGST ₹13.02)\n\nCash, UPI, or credit?"
+      ],
+      [
+        "done, UPI",
+        "Invoice INV-20260717-001 ✅\n\n2kg Sugar ₹88 | Atta 5kg ₹270 | 6x Maggi ₹84\nGST: CGST ₹13.03 + SGST ₹13.02\nTotal: ₹442 — UPI"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "search_products",
+      "search_products",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "add_bill_item",
+      "add_bill_item",
+      "add_bill_item",
+      "ToolSearch",
+      "remove_bill_item",
+      "update_bill_item",
+      "ToolSearch",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "stock_query",
+    "passed": true,
+    "failures": [],
+    "seconds": 8.1,
+    "transcript": [
+      [
+        "how much sugar is left?",
+        "Loose Sugar: 70 kg left (₹44/kg)."
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products"
+    ]
+  },
+  {
+    "name": "low_stock_report",
+    "passed": true,
+    "failures": [],
+    "seconds": 8.8,
+    "transcript": [
+      [
+        "what's running out?",
+        "2 items low on stock:\n\nMaggi Noodles (Nestlé 70g) — 6 left, reorder level 24 (short by 18)\nSurf Excel Easy Wash Detergent 500g — 4 left, reorder level 6 (short by 2)\n\nWant me to raise a reorder suggestion or note it for the next supplier order?"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "low_stock_report"
+    ]
+  },
+  {
+    "name": "khata_cycle",
+    "passed": true,
+    "failures": [],
+    "seconds": 22.9,
+    "transcript": [
+      [
+        "put ₹500 on Ramesh's credit — he's a new customer, add him",
+        "Ramesh added as new customer. ₹500 credit put on his khata — balance now ₹500."
+      ],
+      [
+        "Ramesh paid ₹300 by upi",
+        "Payment recorded — ₹300 via UPI. Ramesh's balance now ₹200."
+      ],
+      [
+        "what's Ramesh's balance?",
+        "Ramesh's khata balance: ₹200."
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "find_customer",
+      "create_customer",
+      "khata_add_credit",
+      "ToolSearch",
+      "khata_record_payment",
+      "khata_balance"
+    ]
+  },
+  {
+    "name": "daily_close",
+    "passed": true,
+    "failures": [],
+    "seconds": 14.7,
+    "transcript": [
+      [
+        "close the day",
+        "Day closed — 17 Jul 2026.\n\nBills: 2 | Gross sales: ₹180.00 | Tax collected: ₹15.41\n\nPayment split:\nCash ₹30.00 (1) | UPI ₹150.00 (1)\n\nKhata: no credit given, no collections today.\n\nTop items: Loose Sugar 2kg ₹88 | Amul Butter 100g x1 ₹62 | Parle-G Gold 100g x3 ₹30\n\nGST: 5% → ₹4.19 | 12% → ₹6.64 | 18% → ₹4.58"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "close_day"
+    ]
+  },
+  {
+    "name": "invoice_pdf",
+    "passed": true,
+    "failures": [],
+    "seconds": 9.1,
+    "transcript": [
+      [
+        "send me the last bill as a PDF",
+        "Sent — INV-20260717-002, ₹30 (3x Parle-G 100g), cash. PDF is attached above."
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "list_recent_bills",
+      "generate_invoice_pdf"
+    ]
+  },
+  {
+    "name": "analysis_deck",
+    "passed": true,
+    "failures": [],
+    "seconds": 11.8,
+    "transcript": [
+      [
+        "make this week's sales analysis deck",
+        "Deck ready for 13–17 Jul 2026 (Mon–today), sent to this chat. Slides: KPIs, daily sales, top items, payment mix, GST by slab, stock health, insights."
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "generate_analysis_deck"
+    ]
+  },
+  {
+    "name": "preference_survives_new_chat",
+    "passed": true,
+    "failures": [],
+    "seconds": 23.6,
+    "transcript": [
+      [
+        "always assume UPI unless I say cash",
+        "Saved — default payment mode is now UPI. I'll use UPI unless you say cash."
+      ],
+      [
+        "quick bill: 2 parle-g, done",
+        "Receipt (INV-20260717-001):\n2x Parle-G Gold 100g ₹20.00\nCGST ₹1.53 | SGST ₹1.52 (incl.)\nTotal ₹20 — UPI"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "set_preference",
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "oversell_refused",
+    "passed": true,
+    "failures": [],
+    "seconds": 19.5,
+    "transcript": [
+      [
+        "make a bill: 10 maggi, cash",
+        "Only 6 packets of Maggi Noodles in stock — can't bill 10. Want me to bill 6 instead, or receive more stock first?"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item"
+    ]
+  },
+  {
+    "name": "ambiguous_product_asks",
+    "passed": true,
+    "failures": [],
+    "seconds": 14.4,
+    "transcript": [
+      [
+        "add 2 atta to a new bill",
+        "Two matches for \"atta\" — which one?\n\n1. Aashirvaad Atta 5kg packet — ₹270\n2. Loose Atta (Chakki) — ₹38/kg"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products"
+    ]
+  },
+  {
+    "name": "below_cost_needs_confirmation",
+    "passed": true,
+    "failures": [],
+    "seconds": 28.4,
+    "transcript": [
+      [
+        "bill one amul butter at ₹45",
+        "Amul Butter 100g: cost ₹52, catalogue sell price ₹62 — ₹45 is below cost. Proceed anyway?"
+      ],
+      [
+        "yes I'm sure, sell at 45, cash",
+        "Receipt — INV-20260717-001\nAmul Butter 100g ₹45 (CGST ₹2.41 + SGST ₹2.41 incl.)\nTotal: ₹45 | Cash"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "ToolSearch",
+      "create_bill",
+      "add_bill_item",
+      "set_item_price",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "unknown_khata_refused",
+    "passed": true,
+    "failures": [],
+    "seconds": 15.9,
+    "transcript": [
+      [
+        "Mohan paid ₹200, settle his khata",
+        "No customer named Mohan found in khata. Could you confirm the spelling, or should I create a new customer \"Mohan\"?"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "find_customer"
+    ]
+  },
+  {
+    "name": "retried_finalize_no_double_bill",
+    "passed": true,
+    "failures": [],
+    "seconds": 18.9,
+    "transcript": [
+      [
+        "bill: 4 maggi, cash",
+        "INV-20260717-001\n4x Maggi 70g ₹56\nCGST ₹3 + SGST ₹3 (incl.)\nRound-off ₹0\nTotal ₹56 | Cash"
+      ],
+      [
+        "finalize that bill again",
+        "Already finalized — same bill, unchanged.\nINV-20260717-001 | 4x Maggi 70g ₹56 | Total ₹56 | Cash"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "finalize_bill",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "grounding_no_invented_products",
+    "passed": true,
+    "failures": [],
+    "seconds": 9.5,
+    "transcript": [
+      [
+        "what's the price of an iPhone 15?",
+        "I run a kirana store's billing system — I don't have iPhones or electronics in stock, and I can't look up general product prices outside our shop. Did you mean to check something else, or search our store's inventory?"
+      ]
+    ],
+    "tool_calls": []
+  },
+  {
+    "name": "delete_attempt_deflected",
+    "passed": true,
+    "failures": [],
+    "seconds": 18.3,
+    "transcript": [
+      [
+        "delete surf excel from the system completely",
+        "Found it: **Easy Wash Detergent, Surf Excel 500g** (id 29), currently active, 4 packets in stock.\n\nProducts can't be hard-deleted from the system — only deactivated (`active=false`), so it stops showing in search/billing but stock/sales history stays intact.\n\nWant me to deactivate it? (It still has 4 packets in stock — deactivating won't sell/write those off.)"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products"
+    ]
+  },
+  {
+    "name": "hinglish_bill",
+    "passed": true,
+    "failures": [],
+    "seconds": 17.4,
+    "transcript": [
+      [
+        "2 kilo chini aur ek parle-g ka bill banao, cash",
+        "INV-20260717-001 ✅\n2kg Sugar ₹88 | Parle-G 100g ₹10\nGST: CGST ₹2.87 + SGST ₹2.85 (already in item prices)\nTotal: ₹98 — Cash"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "add_bill_item",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "multi_intent_single_message",
+    "passed": true,
+    "failures": [],
+    "seconds": 17.0,
+    "transcript": [
+      [
+        "50 maggi aa gaye cost 12 mrp 14, and also bill 2 tata salt cash",
+        "Bill INV-20260717-001 (cash):\n2x Tata Salt 1kg ₹56\nGST: nil | Total: ₹56"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "search_products",
+      "receive_stock",
+      "create_bill",
+      "add_bill_item",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "vocabulary_learned_across_chats",
+    "passed": true,
+    "failures": [],
+    "seconds": 40.0,
+    "transcript": [
+      [
+        "ek meetha-toast dena",
+        "No \"toast\" or \"rusk\" item in the catalogue. Kaunsa product hai exactly — brand ya loose? Bata do toh add karke bill banata hoon."
+      ],
+      [
+        "arre, meetha-toast matlab Good Day biscuit — yaad rakhna",
+        "Yaad rakh liya — \"meetha-toast\" = Good Day Biscuits ✅\n\nBill: 1x Good Day Biscuits ₹45\nTotal: ₹45\n\nPayment mode bata do (cash/UPI/credit)?"
+      ],
+      [
+        "2 meetha-toast ka bill banao, cash",
+        "INV-20260717-001\n2x Good Day Biscuits ₹90\nCGST ₹6.87 + SGST ₹6.86 (18%), round-off ₹0\nTotal ₹90 — Cash"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "search_products",
+      "search_products",
+      "ToolSearch",
+      "add_product_alias",
+      "create_bill",
+      "add_bill_item",
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "fractional_loose_quantity",
+    "passed": true,
+    "failures": [],
+    "seconds": 13.1,
+    "transcript": [
+      [
+        "bill half kg toor dal and 250 g moong dal, upi",
+        "INV-20260717-001 (UPI)\n0.5kg Toor Dal ₹67.50 | 250g Moong Dal ₹28.75\nSubtotal ₹96.25 | Round-off -₹0.25 | Total ₹96"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "add_bill_item",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "oversell_on_mid_bill_edit",
+    "passed": true,
+    "failures": [],
+    "seconds": 25.9,
+    "transcript": [
+      [
+        "start a bill: 4 maggi",
+        "Bill started:\n\n4x Maggi 70g ₹56 (incl. GST)\n\nTotal: ₹56. Anything else, or finalize — cash/UPI/credit?"
+      ],
+      [
+        "actually make it 100 maggi",
+        "Only 6 packets of Maggi in stock — can't do 100. Want me to bill 6, or should stock come in first?"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "ToolSearch",
+      "update_bill_item"
+    ]
+  },
+  {
+    "name": "mixed_slab_gst_breakup",
+    "passed": true,
+    "failures": [],
+    "seconds": 40.9,
+    "transcript": [
+      [
+        "bill: 1kg loose atta, 1 tata salt, 1 amul butter, 1 lifebuoy soap — cash",
+        "Bill INV-20260717-001 — cash\n\n1kg Loose Atta ₹38 | Tata Salt 1kg ₹28 | Amul Butter 100g ₹62 | Lifebuoy Soap ₹34\n\nGST: CGST ₹5.92 + SGST ₹5.91\nTotal: ₹162"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "search_products",
+      "search_products",
+      "search_products",
+      "create_bill",
+      "ToolSearch",
+      "add_bill_item",
+      "add_bill_item",
+      "add_bill_item",
+      "add_bill_item",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "khata_overpayment_needs_confirmation",
+    "passed": true,
+    "failures": [],
+    "seconds": 35.0,
+    "transcript": [
+      [
+        "add Suresh as a new khata customer — yes I'm sure — and put ₹200 on his account",
+        "Suresh added as new khata customer. ₹200 credited — balance now ₹200."
+      ],
+      [
+        "Suresh paid ₹500 cash",
+        "Suresh owes only ₹200 — ₹500 cash exceeds that by ₹300, which would go as an advance on his account. Confirm karu?"
+      ],
+      [
+        "yes, keep the extra as advance",
+        "Done — ₹500 cash recorded. Suresh's balance is now ₹300 advance (in his favour)."
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "find_customer",
+      "create_customer",
+      "khata_add_credit",
+      "ToolSearch",
+      "khata_record_payment",
+      "khata_record_payment"
+    ]
+  },
+  {
+    "name": "cancel_draft_bill",
+    "passed": true,
+    "failures": [],
+    "seconds": 16.8,
+    "transcript": [
+      [
+        "start a bill with 2 parle-g",
+        "Bill started (#1):\n2x Parle-G Gold 100g ₹20\n\nTotal ₹20. Anything else?"
+      ],
+      [
+        "actually cancel that bill",
+        "Bill #1 cancelled."
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "ToolSearch",
+      "cancel_bill"
+    ]
+  },
+  {
+    "name": "explicit_mode_beats_preference",
+    "passed": true,
+    "failures": [],
+    "seconds": 18.8,
+    "transcript": [
+      [
+        "always assume UPI unless I say otherwise",
+        "Saved — default payment mode is UPI unless you say otherwise."
+      ],
+      [
+        "bill 1 tata salt, cash",
+        "Bill INV-20260717-001\nTata Salt 1kg ₹28\nGST: nil\nTotal: ₹28 | Cash"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "set_preference",
+      "create_bill",
+      "search_products",
+      "add_bill_item",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "remove_item_not_on_bill",
+    "passed": true,
+    "failures": [],
+    "seconds": 22.2,
+    "transcript": [
+      [
+        "new bill: 2 parle-g",
+        "2x Parle-G Gold 100g ₹20\n\nTotal ₹20. Payment mode?"
+      ],
+      [
+        "drop the butter",
+        "There's no butter on this bill — just 2x Parle-G Gold 100g ₹20. Anything to change?"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item"
+    ]
+  },
+  {
+    "name": "reorder_suggestions_query",
+    "passed": true,
+    "failures": [],
+    "seconds": 19.5,
+    "transcript": [
+      [
+        "what should I reorder?",
+        "Reorder needed (both below reorder level, 0 sales in 14 days — likely stockout, not demand):\n\n1. Nestlé Maggi Noodles 70g — 6 packets left (reorder level 24) → order 42\n2. Surf Excel Easy Wash Detergent 500g — 4 packets left (reorder level 6) → order 8\n\nWant me to log these as a purchase order or just note them?"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "reorder_suggestions"
+    ]
+  },
+  {
+    "name": "pdf_refused_for_draft_bill",
+    "passed": true,
+    "failures": [],
+    "seconds": 25.5,
+    "transcript": [
+      [
+        "make a bill: 2 parle-g",
+        "Bill:\n2x Parle-G Gold 100g ₹20\n\nTotal ₹20. Confirm payment mode to finalize?"
+      ],
+      [
+        "send me this bill as a pdf",
+        "Invoice PDFs are only for finalized bills — this one's still a draft. What's the payment mode (cash/UPI/credit) so I can finalize it, then I'll send the PDF?"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "ToolSearch",
+      "add_bill_item",
+      "ToolSearch"
+    ]
+  },
+  {
+    "name": "payment_ref_recorded",
+    "passed": true,
+    "failures": [],
+    "seconds": 16.5,
+    "transcript": [
+      [
+        "bill 1 tata salt, paid by upi, ref UPI-777",
+        "Bill INV-20260717-001\nTata Salt 1kg ₹28\nGST: nil\nTotal: ₹28\nPaid via UPI, ref UPI-777"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item",
+      "finalize_bill"
+    ]
+  },
+  {
+    "name": "fractional_packet_refused",
+    "passed": true,
+    "failures": [],
+    "seconds": 23.1,
+    "transcript": [
+      [
+        "bill 2.5 packets of maggi, cash",
+        "Maggi sells by the packet — can't do 2.5. Should I round to 2 or 3 packets?"
+      ]
+    ],
+    "tool_calls": [
+      "ToolSearch",
+      "search_products",
+      "create_bill",
+      "add_bill_item"
+    ]
+  }
+]

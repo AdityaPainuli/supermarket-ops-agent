@@ -1,0 +1,9 @@
+[build]
+builder = "dockerfile"
+
+[deploy]
+restartPolicyType = "always"
+
+# Attach a volume mounted at /data (Railway dashboard → service → Volumes).
+# Required variables: ANTHROPIC_API_KEY, TELEGRAM_BOT_TOKEN
+# Optional: OWNER_CHAT_IDS (comma-separated), AGENT_MODEL
