@@ -5,6 +5,8 @@ billing, khata, daily close, GST invoices as PDF, analysis decks as PPTX. The ch
 product — no panel, no forms, no intent router.
 
 **Bot:** [@Sharma_kirana_bot](https://t.me/Sharma_kirana_bot) (live during review)
+**Demo video (4–5 min):** [demo/demo.mp4](demo/demo.mp4) — stock-in → multi-turn bill with edit →
+oversell guard → khata cycle → PDF invoice → analysis deck → preference surviving `/new`
 
 ## Harness: Claude Agent SDK (Python)
 
